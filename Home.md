@@ -1,0 +1,9 @@
+This Python code checks for mixed infections in Hepatitis C virus reads sequenced with PacBio, using NCBI’s local command-line version of the Basic Local Alignment Search Tool (BLAST) (Altschul et al. 1990) known as BLAST+. These tools allows the user to create their own local database of reference sequences to blast against. BLAST+ is used to genotype the reads from the virus samples by matching each read against a local blast+ reference database containing HCV genotype sequences. The reads are then grouped by their best blast hit according to the Expect value (E-value) and the number of reads matched to each genotype is calculated. Any reads with an E-value greater than 0.001 are removed since these do not have a high enough significance to be classified to any genotype. Whether or not the sample contains a mixed infection is assessed by if the majority virus type is present in 100% of the reads. If there is a minority type for which there is at least 1 read sequence, the sample contains a mixed infection. 
+
+The most common length out of the genotype-grouped reads is calculated, and then the reads are filtered by number of gaps and sequence length. The reads that have the same length as the most common read length and a maximum of 1 gap are saved. These filtered reads are then aligned using the Multiple Sequence Comparison by Log- Expectation (MUSCLE) software (Edgar 2004). Lastly a consensus sequence is created from the aligned reads, with a consensus threshold of >85% for a position to be unambiguously set to a certain character. This step is performed using the AlignInfo module for Python and the dumb_consensus() method.
+
+
+
+Altschul SF, Gish W, Miller W, Myers EW, Lipman DJ. 1990. Basic local alignment search tool. Journal of Molecular Biology 215: 403–410.
+
+Edgar RC. 2004. MUSCLE: multiple sequence alignment with high accuracy and high throughput. Nucleic Acids Research 32: 1792–1797.
